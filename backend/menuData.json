@@ -1,0 +1,275 @@
+[
+  {
+    "id": 1,
+    "name": "Espresso",
+    "category": "Coffee",
+    "image": "https://images.unsplash.com/photo-1510707577719-ae7c14805e07",
+    "sizes": [
+      { "label": "Single", "price": 3.00 },
+      { "label": "Double", "price": 4.50 }
+    ],
+    "addOns": [{ "name": "Extra Shot", "price": 1.00 }]
+  },
+  {
+    "id": 2,
+    "name": "Americano",
+    "category": "Coffee",
+    "image": "https://images.unsplash.com/photo-1509785307050-d4066910ec1e",
+    "sizes": [
+      { "label": "Small", "price": 3.50 },
+      { "label": "Medium", "price": 4.25 },
+      { "label": "Large", "price": 4.75 }
+    ],
+    "addOns": [{ "name": "Extra Shot", "price": 1.00 }]
+  },
+  {
+    "id": 3,
+    "name": "Latte",
+    "category": "Coffee",
+    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+    "sizes": [
+      { "label": "Small", "price": 4.50 },
+      { "label": "Medium", "price": 5.25 },
+      { "label": "Large", "price": 6.00 }
+    ],
+    "addOns": [
+      { "name": "Oat Milk", "price": 0.85 },
+      { "name": "Almond Milk", "price": 0.85 },
+      { "name": "Soy Milk", "price": 0.85 },
+      { "name": "Coconut Milk", "price": 0.85 },
+      { "name": "Extra Shot", "price": 1.00 }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Cappuccino",
+    "category": "Coffee",
+    "image": "https://images.unsplash.com/photo-1511920170033-f8396924c348",
+    "sizes": [
+      { "label": "Small", "price": 4.50 },
+      { "label": "Medium", "price": 5.25 },
+      { "label": "Large", "price": 6.00 }
+    ],
+    "addOns": [
+      { "name": "Oat Milk", "price": 0.85 },
+      { "name": "Almond Milk", "price": 0.85 },
+      { "name": "Extra Shot", "price": 1.00 }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Mocha",
+    "category": "Coffee",
+    "image": "https://images.unsplash.com/photo-1521302080371-7b80d77d36f9",
+    "sizes": [
+      { "label": "Small", "price": 5.00 },
+      { "label": "Medium", "price": 5.75 },
+      { "label": "Large", "price": 6.50 }
+    ],
+    "addOns": [
+      { "name": "Whipped Cream", "price": 0.75 },
+      { "name": "Extra Shot", "price": 1.00 }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Flat White",
+    "category": "Coffee",
+    "image": "https://images.unsplash.com/photo-1498804103079-a6351b050096",
+    "sizes": [{ "label": "Regular", "price": 5.00 }],
+    "addOns": [{ "name": "Extra Shot", "price": 1.00 }]
+  },
+  {
+    "id": 7,
+    "name": "Cold Brew",
+    "category": "Cold Drinks",
+    "image": "https://images.unsplash.com/photo-1517705008128-361805f42e86",
+    "sizes": [
+      { "label": "Regular", "price": 4.50 },
+      { "label": "Large", "price": 5.50 }
+    ],
+    "addOns": [
+      { "name": "Vanilla Syrup", "price": 0.75 },
+      { "name": "Caramel Syrup", "price": 0.75 }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Iced Latte",
+    "category": "Cold Drinks",
+    "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2",
+    "sizes": [
+      { "label": "Medium", "price": 5.25 },
+      { "label": "Large", "price": 6.00 }
+    ],
+    "addOns": [
+      { "name": "Oat Milk", "price": 0.85 },
+      { "name": "Extra Shot", "price": 1.00 }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Iced Mocha",
+    "category": "Cold Drinks",
+    "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b",
+    "sizes": [
+      { "label": "Medium", "price": 5.75 },
+      { "label": "Large", "price": 6.50 }
+    ],
+    "addOns": [{ "name": "Whipped Cream", "price": 0.75 }]
+  },
+  {
+    "id": 10,
+    "name": "Matcha Latte",
+    "category": "Tea",
+    "image": "https://images.unsplash.com/photo-1515823064-d6e0c04616a7",
+    "sizes": [
+      { "label": "Small", "price": 5.00 },
+      { "label": "Medium", "price": 5.75 },
+      { "label": "Large", "price": 6.50 }
+    ],
+    "addOns": [
+      { "name": "Oat Milk", "price": 0.85 },
+      { "name": "Extra Matcha", "price": 1.00 }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Chai Latte",
+    "category": "Tea",
+    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+    "sizes": [
+      { "label": "Small", "price": 4.75 },
+      { "label": "Medium", "price": 5.50 },
+      { "label": "Large", "price": 6.25 }
+    ],
+    "addOns": [{ "name": "Oat Milk", "price": 0.85 }]
+  },
+  {
+    "id": 12,
+    "name": "Hot Chocolate",
+    "category": "Specialty",
+    "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed",
+    "sizes": [
+      { "label": "Small", "price": 4.00 },
+      { "label": "Medium", "price": 4.75 },
+      { "label": "Large", "price": 5.50 }
+    ],
+    "addOns": [{ "name": "Whipped Cream", "price": 0.75 }]
+  },
+  {
+    "id": 13,
+    "name": "Vanilla Latte",
+    "category": "Coffee",
+    "image": "https://images.unsplash.com/photo-1512568400610-62da28bc8a13",
+    "sizes": [
+      { "label": "Small", "price": 5.00 },
+      { "label": "Medium", "price": 5.75 },
+      { "label": "Large", "price": 6.50 }
+    ],
+    "addOns": [{ "name": "Extra Shot", "price": 1.00 }]
+  },
+  {
+    "id": 14,
+    "name": "Caramel Latte",
+    "category": "Coffee",
+    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085",
+    "sizes": [
+      { "label": "Small", "price": 5.00 },
+      { "label": "Medium", "price": 5.75 },
+      { "label": "Large", "price": 6.50 }
+    ],
+    "addOns": [{ "name": "Extra Shot", "price": 1.00 }]
+  },
+  {
+    "id": 15,
+    "name": "Strawberry Smoothie",
+    "category": "Smoothies",
+    "image": "https://images.unsplash.com/photo-1497534446932-c925b458314e",
+    "sizes": [{ "label": "Regular", "price": 6.50 }],
+    "addOns": []
+  },
+  {
+    "id": 16,
+    "name": "Mango Smoothie",
+    "category": "Smoothies",
+    "image": "https://images.unsplash.com/photo-1505252585461-04db1eb84625",
+    "sizes": [{ "label": "Regular", "price": 6.50 }],
+    "addOns": []
+  },
+  {
+    "id": 17,
+    "name": "Blueberry Muffin",
+    "category": "Pastries",
+    "image": "https://images.unsplash.com/photo-1589308078059-be1415eab4c3",
+    "sizes": [{ "label": "Standard", "price": 3.75 }],
+    "addOns": []
+  },
+  {
+    "id": 18,
+    "name": "Chocolate Croissant",
+    "category": "Pastries",
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff",
+    "sizes": [{ "label": "Standard", "price": 3.95 }],
+    "addOns": []
+  },
+  {
+    "id": 19,
+    "name": "Almond Croissant",
+    "category": "Pastries",
+    "image": "https://images.unsplash.com/photo-1608198093002-ad4e005484ec",
+    "sizes": [{ "label": "Standard", "price": 4.25 }],
+    "addOns": []
+  },
+  {
+    "id": 20,
+    "name": "Bagel with Cream Cheese",
+    "category": "Breakfast",
+    "image": "https://images.unsplash.com/photo-1585238342024-78d387f4a707",
+    "sizes": [{ "label": "Standard", "price": 4.50 }],
+    "addOns": [{ "name": "Extra Cream Cheese", "price": 0.75 }]
+  },
+  {
+    "id": 21,
+    "name": "Avocado Toast",
+    "category": "Breakfast",
+    "image": "https://images.unsplash.com/photo-1505575967455-40e256f73376",
+    "sizes": [{ "label": "Standard", "price": 7.50 }],
+    "addOns": [{ "name": "Add Egg", "price": 1.50 }]
+  },
+  {
+    "id": 22,
+    "name": "Turkey Panini",
+    "category": "Lunch",
+    "image": "https://images.unsplash.com/photo-1553909489-cd47e0907980",
+    "sizes": [{ "label": "Standard", "price": 9.50 }],
+    "addOns": []
+  },
+  {
+    "id": 23,
+    "name": "Grilled Cheese",
+    "category": "Lunch",
+    "image": "https://images.unsplash.com/photo-1604908177522-4329e3d8d8f1",
+    "sizes": [{ "label": "Standard", "price": 7.25 }],
+    "addOns": []
+  },
+  {
+    "id": 24,
+    "name": "Caesar Salad",
+    "category": "Lunch",
+    "image": "https://images.unsplash.com/photo-1550304943-4f24f54ddde9",
+    "sizes": [{ "label": "Regular", "price": 8.50 }],
+    "addOns": [{ "name": "Add Chicken", "price": 2.50 }]
+  },
+  {
+    "id": 25,
+    "name": "Fresh Lemonade",
+    "category": "Cold Drinks",
+    "image": "https://images.unsplash.com/photo-1524593119773-9b0cce2b10b4",
+    "sizes": [
+      { "label": "Regular", "price": 4.50 },
+      { "label": "Large", "price": 5.50 }
+    ],
+    "addOns": []
+  }
+]

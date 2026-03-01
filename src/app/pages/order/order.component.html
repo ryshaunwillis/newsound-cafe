@@ -1,0 +1,119 @@
+<div class="checkout-steps">
+
+  <div class="step active">
+    <span>1</span>
+    Cart
+  </div>
+
+  <div class="step">
+    <span>2</span>
+    Details
+  </div>
+
+  <div class="step">
+    <span>3</span>
+    Payment
+  </div>
+
+  <div class="step">
+    <span>4</span>
+    Success
+  </div>
+
+</div>
+<div class="order-page" *ngIf="cartService.getItems().length > 0">
+
+  <h2 class="page-title">Review Your Order</h2>
+
+  <div class="order-layout">
+
+    <!-- =========================
+         LEFT: CART SUMMARY
+    ========================== -->
+    <div class="order-summary">
+
+      <div class="summary-card"
+           *ngFor="let item of cartService.getItems()"
+           [class.removing]="removingItem === item">
+
+        <div class="item-header">
+            <strong>{{ item.name }}</strong>
+        
+            <div class="qty-controls">
+                <button (click)="decreaseQty(item)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="increaseQty(item)">+</button>
+            </div>
+        </div>
+
+        <div *ngIf="item.addOns?.length" class="addons">
+          <div *ngFor="let addon of item.addOns">
+            + {{ addon.name }}
+          </div>
+        </div>
+
+        <div class="item-footer">
+          <span>${{ item.total }}</span>
+        <button (click)="removeWithAnimation(item)">
+            Remove
+        </button>
+        </div>
+
+        
+
+      </div>
+
+      <div class="total-row">
+        Total: ${{ cartService.getTotal() }}
+      </div>
+
+    </div>
+
+    <!-- =========================
+         RIGHT: CUSTOMER FORM
+    ========================== -->
+    <div class="order-form-card">
+
+      <h3>Customer Details</h3>
+
+      <form (ngSubmit)="submitOrder()">
+
+        <label>Name</label>
+        <input
+          type="text"
+          [(ngModel)]="customerName"
+          name="customerName"
+          required
+        />
+
+        <label>Phone</label>
+        <input
+          type="text"
+          [(ngModel)]="phone"
+          name="phone"
+          required
+        />
+
+        <label>Order Type</label>
+        <select [(ngModel)]="orderType" name="orderType">
+          <option value="pickup">Pickup</option>
+          <option value="delivery">Delivery</option>
+        </select>
+
+        <button type="submit" class="checkout-btn">
+          Place Order
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- EMPTY CART -->
+<div class="empty-cart"
+     *ngIf="cartService.getItems().length === 0">
+  <h2>Your cart is empty.</h2>
+</div>

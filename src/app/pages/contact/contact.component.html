@@ -1,0 +1,176 @@
+<section class="contact-hero">
+  <div class="wrap">
+    <h1>Contact</h1>
+    <p>Come through, grab a coffee, or reach out for private room rentals & updates.</p>
+
+    <div class="hero-actions">
+      <button type="button" class="btn primary" href="#map" (click)="scrollToSection('map')">
+        Get Directions
+      </button>
+      <button type="button" class="btn ghost" href="#room-rental" (click)="scrollToSection('room-rental')">
+        Rent the Private Room
+      </button>
+      <button type="button" class="btn ghost" (click)="scrollToSection('updates')">
+        Sign up for updates
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="contact-grid">
+  <div class="wrap grid">
+    <!-- Location Card -->
+    <div class="card">
+      <h2>New Sound Cafe</h2>
+      <p class="muted">Coffee shop • Dine-in & Takeout</p>
+
+      <div class="info-row">
+        <span class="label">Address</span>
+        <span class="value">5958 W Lake St, Chicago, IL 60644</span>
+      </div>
+
+      <div class="chips">
+        <span class="chip ok">Dine-in</span>
+        <span class="chip ok">Takeout</span>
+        <span class="chip no">No Delivery</span>
+        <span class="chip ok">Accessible</span>
+      </div>
+
+      <div class="actions">
+        <a
+          class="btn primary"
+          target="_blank"
+          rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=5958%20W%20Lake%20St%2C%20Chicago%2C%20IL%2060644"
+        >
+          Directions
+        </a>
+        <a class="btn ghost" href="#map">View Map</a>
+      </div>
+    </div>
+
+    <!-- Hours Card -->
+    <div class="card">
+      <h2>Hours</h2>
+
+      <div class="hours">
+  <div *ngIf="loadingHours" class="row">
+    <span>Loading…</span><span></span>
+  </div>
+
+  <div *ngFor="let d of dayKeys" class="row">
+    <span>{{ dayLabel[d] }}</span>
+    <span>{{ formatHours(storeHours[d]) }}</span>
+  </div>
+</div>
+
+      <p class="note">
+        Hours can change for holidays/events — follow our updates to stay in the loop.
+      </p>
+
+      <button type="button" class="btn ghost" (click)="scrollToSection('updates')">
+  Sign up for updates
+</button>
+    </div>
+  </div>
+</section>
+
+<!-- Room Rental -->
+<section id="room-rental" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Private Room Rental</h2>
+      <p class="muted">
+        Perfect for meetings, book clubs, birthdays, screenings, and more.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <div class="card soft">
+        <h3>What’s included</h3>
+        <ul class="bullets">
+          <li>Private room up to 8 people (sliding glass door — not soundproof)</li>
+          <li>TV with screencasting capability</li>
+          <li>Private bathroom</li>
+          <li>Food & drink can be purchased in advance or day-of</li>
+          <li><strong>$50/hour</strong> (discounts for nonprofits & community orgs)</li>
+        </ul>
+
+        <p class="note">
+          Want to see the space first? Stop by during business hours.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Request a booking</h3>
+        <iframe
+          class="form"
+          title="Room Rental Request Form"
+          loading="lazy"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSeVdPkQUa_ZcZR2X7mGLGimqwVTWmbYcpr7R-3ietzlWqitAA/viewform?embedded=true"
+        ></iframe>
+
+        <p class="fineprint">
+          If the form doesn’t load, open it
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSeVdPkQUa_ZcZR2X7mGLGimqwVTWmbYcpr7R-3ietzlWqitAA/viewform"
+          >
+            in a new tab
+          </a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Updates Signup -->
+<section id="updates" class="section alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Get Updates</h2>
+      <p class="muted">Events, special hours, new menu drops — straight to your inbox.</p>
+    </div>
+
+    <div class="card">
+      <iframe
+        class="form small"
+        title="Sign up to receive updates"
+        loading="lazy"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSeu2rldI9qwG7nEzvNxgxR_Zx12-0LtmyvLU3VxOj6o127dsw/viewform?embedded=true"
+      ></iframe>
+
+      <p class="fineprint">
+        If the form doesn’t load, open it
+        <a
+          target="_blank"
+          rel="noopener"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSeu2rldI9qwG7nEzvNxgxR_Zx12-0LtmyvLU3VxOj6o127dsw/viewform"
+        >
+          in a new tab
+        </a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section id="map" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Find Us</h2>
+      <p class="muted">5958 W Lake St, Chicago, IL 60644</p>
+    </div>
+
+    <div class="map-card">
+      <iframe
+        class="map"
+        title="New Sound Cafe Map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=5958%20W%20Lake%20St%2C%20Chicago%2C%20IL%2060644&output=embed"
+      ></iframe>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+<div class="admin-login-page">
+  <a class="back-link" routerLink="/">
+    ← Back to site
+  </a>
+
+  <div class="login-card">
+    <div class="logo-wrap" aria-hidden="true">
+      <!-- Option A: If you have a logo asset, put it here -->
+      <img class="logo" src="assets/logo.png" alt="New Sound Cafe" />
+    </div>
+
+    <div class="login-header">
+      <h1>Admin Login</h1>
+      <p>Sign in to manage orders and kitchen flow.</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="login()" #f="ngForm">
+      <label class="field">
+        <span>Username</span>
+        <input
+          name="username"
+          type="text"
+          placeholder="admin"
+          autocomplete="username"
+          [(ngModel)]="username"
+          required
+        />
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+
+        <div class="password-wrap">
+          <input
+            name="password"
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            [(ngModel)]="password"
+            required
+          />
+
+          <button
+            type="button"
+            class="toggle"
+            (click)="showPassword = !showPassword"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+          >
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </label>
+
+      <button class="btn" type="submit" [disabled]="f.invalid || loading">
+        <span *ngIf="!loading">Login</span>
+        <span *ngIf="loading">Logging in…</span>
+      </button>
+
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+    </form>
+
+    <div class="login-footer">
+      <span class="muted">New Sound Cafe</span>
+    </div>
+  </div>
+</div>

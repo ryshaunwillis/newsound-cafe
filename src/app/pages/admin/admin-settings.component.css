@@ -1,0 +1,81 @@
+.settings { color: #fff; }
+.muted { color: rgba(255,255,255,0.65); font-size: 13px; }
+.small { font-size: 12px; }
+
+.top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+h1 { margin: 0; font-weight: 950; }
+.actions { display: flex; gap: 10px; }
+
+.btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-accent { border-color: rgba(200,169,126,0.55); background: rgba(200,169,126,0.16); }
+
+.grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.wide { grid-column: 1 / -1; }
+
+.card {
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.12);
+  padding: 14px;
+}
+.card h2 { margin: 0 0 12px; font-weight: 950; }
+
+.row { display: grid; grid-template-columns: 240px 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+.row label { color: rgba(255,255,255,0.75); font-weight: 900; font-size: 13px; }
+
+input[type="number"], input[type="time"] {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+  color: #fff;
+}
+
+.check { display: inline-flex; gap: 10px; align-items: center; font-weight: 900; margin-bottom: 10px; }
+
+.hours { display: grid; gap: 10px; }
+.day {
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 70px 120px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.day-label { font-weight: 950; }
+
+.time { display: flex; gap: 12px; }
+.time.disabled { opacity: 0.5; }
+.time-field { display: grid; gap: 6px; }
+
+.state { padding: 28px; display: grid; place-items: center; }
+.spinner {
+  width: 22px; height: 22px; border-radius: 999px;
+  border: 2px solid rgba(255,255,255,0.18);
+  border-top-color: rgba(200,169,126,0.9);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+  .day { grid-template-columns: 1fr; }
+  .time { flex-direction: column; }
+}

@@ -1,0 +1,164 @@
+<div class="menu-admin">
+  <header class="top">
+    <div>
+      <h1>Menu</h1>
+      <div class="muted">Create items, toggle active/out-of-stock, manage categories</div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-accent" (click)="openCreate()">+ New Item</button>
+    </div>
+  </header>
+
+  <section class="filters">
+    <div class="field">
+      <label>Search</label>
+      <input [(ngModel)]="q" (input)="fetchItems()" placeholder="Latte, brunch, breakfast..." />
+    </div>
+
+    <div class="field">
+      <label>Category</label>
+      <select [(ngModel)]="category" (change)="fetchItems()">
+        <option value="">All</option>
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Active</label>
+      <select [(ngModel)]="active" (change)="fetchItems()">
+        <option value="">All</option>
+        <option value="true">Active only</option>
+        <option value="false">Inactive only</option>
+      </select>
+    </div>
+
+    <div class="spacer"></div>
+
+    <button class="btn" (click)="fetchItems()" [disabled]="loading">Refresh</button>
+  </section>
+
+  <div class="card">
+    <div *ngIf="loading" class="state"><div class="spinner"></div></div>
+
+    <div *ngIf="!loading && items.length === 0" class="empty">
+      No menu items found.
+    </div>
+
+    <table *ngIf="!loading && items.length > 0" class="table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Category</th>
+          <th class="right">Price</th>
+          <th class="center">Active</th>
+          <th class="center">Stock</th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let it of items">
+          <td>
+            <div class="item-cell">
+              <img *ngIf="it.imageUrl" class="thumb" [src]="it.imageUrl" alt="" />
+              <div>
+                <div class="name">{{ it.name }}</div>
+                <div class="desc muted">{{ it.description || '—' }}</div>
+              </div>
+            </div>
+          </td>
+
+          <td><span class="pill">{{ it.category }}</span></td>
+
+          <td class="right mono">{{ money(it.price) }}</td>
+
+          <td class="center">
+            <button class="toggle" [class.on]="it.isActive" (click)="toggleActive(it)">
+              {{ it.isActive ? 'On' : 'Off' }}
+            </button>
+          </td>
+
+          <td class="center">
+            <button class="toggle" [class.off]="it.outOfStock" (click)="toggleStock(it)">
+              {{ it.outOfStock ? 'Out' : 'In' }}
+            </button>
+          </td>
+
+          <td class="right actions">
+            <button class="btn-minor" (click)="openEdit(it)">Edit</button>
+            <button class="btn-minor btn-danger" (click)="remove(it)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div class="overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <div class="modal-title">{{ form._id ? 'Edit Item' : 'New Item' }}</div>
+        <button class="icon-btn" (click)="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="grid">
+          <div class="field">
+            <label>Name</label>
+            <input [(ngModel)]="form.name" />
+          </div>
+
+          <div class="field">
+            <label>Category</label>
+            <input [(ngModel)]="form.category" placeholder="Coffee, Brunch, Pastries..." />
+          </div>
+
+          <div class="field">
+            <label>Price</label>
+            <input type="number" step="0.01" [(ngModel)]="form.price" />
+          </div>
+
+          <div class="field">
+            <label>Sort Order</label>
+            <input type="number" [(ngModel)]="form.sortOrder" />
+          </div>
+
+          <div class="field full">
+            <label>Description</label>
+            <textarea rows="3" [(ngModel)]="form.description"></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Image URL</label>
+            <input [(ngModel)]="form.imageUrl" placeholder="https://..." />
+          </div>
+
+          <div class="checks full">
+            <label class="check">
+              <input type="checkbox" [(ngModel)]="form.isActive" />
+              Active (shows publicly)
+            </label>
+
+            <label class="check">
+              <input type="checkbox" [(ngModel)]="form.outOfStock" />
+              Out of stock (hidden from public menu)
+            </label>
+          </div>
+
+          <div class="preview full" *ngIf="form.imageUrl">
+            <div class="muted">Preview</div>
+            <img [src]="form.imageUrl" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" (click)="closeModal()">Cancel</button>
+        <button class="btn btn-accent" (click)="save()" [disabled]="saving">
+          {{ saving ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

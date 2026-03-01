@@ -1,0 +1,55 @@
+<div class="slideshow-container">
+
+  <div
+  *ngFor="let img of images; let i = index"
+  class="slide"
+  [class.active]="i === currentIndex"
+  [ngStyle]="{ 'background-image': 'url(' + img + ')' }"
+></div>
+
+  <div class="hero-content">
+  <div class="hero-box">
+    <h1>Welcome to New Sound Cafe</h1>
+    <p>Community Driven Coffee & Brunch</p>
+    <button routerLink="/menu">Order Online</button>
+  </div>
+</div>
+
+  
+
+</div>    
+<section class="visit-section">
+
+  <div class="visit-container">
+
+    <div class="visit-info">
+      <h2>Contact Us</h2>
+
+      <a href="mailto:hello@newsoundcafe.com">
+        hello&#64;newsoundcafe.com
+      </a>
+
+      <p>5958 W Lake Street</p>
+      <p>Chicago, IL 60644</p>
+
+      <a routerLink="/admin-login" class="club-link"
+      src="https://submatic.io/member-verify?store=newsound&mode=login">
+        Gold Record Club Login
+      </a>
+
+      <div class="social">
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+
+    <div class="visit-map">
+      <iframe
+        src="https://www.google.com/maps?q=5958+W+Lake+Street+Chicago+IL+60644&output=embed"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </div>
+
+</section>      

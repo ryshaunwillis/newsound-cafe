@@ -1,0 +1,10 @@
+<div class="success-container">
+  <h1>🎉 Payment Successful!</h1>
+  <p>Your order has been received.</p>
+
+  <p *ngIf="orderId">
+    Order ID: <strong>{{ orderId }}</strong>
+  </p>
+
+  <button routerLink="/">Back to Home</button>
+</div>

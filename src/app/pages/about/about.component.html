@@ -1,0 +1,85 @@
+<!-- =========================
+   HERO MISSION
+========================= -->
+<section class="about-hero">
+  <h1>
+    Our mission is to be a community-focused café where people feel
+    more connected, encouraged, and inspired.
+  </h1>
+</section>
+
+<!-- =========================
+   OUR STORY
+========================= -->
+<section class="about-story">
+
+  <div class="story-grid">
+
+    <div class="story-image">
+      <img src="assets/about/image5.png" alt="Founding Family">
+    </div>
+
+    <div class="story-text">
+      <h2>Our Story</h2>
+
+      <p>
+        Many years ago, this building was home to New Sound Gospel Records & Tapes.
+        To honor the history of the shop and the Austin neighborhood,
+        we kept the name and restored the original spirit.
+      </p>
+
+      <p>
+        After moving to the Austin neighborhood of Chicago,
+        we felt called to build something meaningful —
+        a space where people could gather, connect,
+        and experience warmth through coffee and conversation.
+      </p>
+
+      <p>
+        This café isn’t a franchise. It’s a family project rooted in faith,
+        community, and service.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+   COMMITMENTS BAND
+========================= -->
+<section class="about-commitments">
+
+  <h2>Our Commitments</h2>
+
+  <ul>
+    <li>Create a safe, welcoming, uplifting environment</li>
+    <li>Prioritize hiring team members from the Austin neighborhood</li>
+    <li>Deliver excellent and consistent food and drinks</li>
+    <li>Donate 100% of profits to West Side ministries & non-profits</li>
+  </ul>
+
+</section>
+
+<!-- =========================
+   HISTORY GALLERY
+========================= -->
+<section class="about-carousel">
+
+  <h2>Where It Began</h2>
+
+  <div class="carousel-container">
+
+    <button class="nav left" (click)="prev()">‹</button>
+
+    <div class="carousel-slide">
+      <img
+        [src]="galleryImages[currentSlide]"
+        alt="History Image">
+    </div>
+
+    <button class="nav right" (click)="next()">›</button>
+
+  </div>
+
+</section>

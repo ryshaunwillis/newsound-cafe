@@ -1,0 +1,229 @@
+
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="title-block">
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Live orders + daily performance</p>
+      </div>
+
+      <div class="top-actions">
+        <div class="pill-group">
+          <button type="button" class="pill" [class.active]="dateRange === 'today'" (click)="setDateRange('today')">Today</button>
+          <button type="button" class="pill" [class.active]="dateRange === '7d'" (click)="setDateRange('7d')">7D</button>
+          <button type="button" class="pill" [class.active]="dateRange === '30d'" (click)="setDateRange('30d')">30D</button>
+          <button type="button" class="pill" [class.active]="dateRange === 'all'" (click)="setDateRange('all')">All</button>
+        </div>
+
+        <div class="search">
+          <span class="search-icon">⌕</span>
+          <input
+            type="text"
+            placeholder="Search order ID, customer, phone…"
+            [(ngModel)]="searchTerm"
+            (input)="onSearchChange()"
+          />
+        </div>
+
+        <button class="btn btn-ghost" type="button" (click)="refreshAll()" [disabled]="loading">
+          ↻ Refresh
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Grid -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-value">{{ analytics.totalOrders || 0 }}</div>
+        <div class="kpi-meta">for selected range</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Completed</div>
+        <div class="kpi-value">{{ analytics.completedOrders || 0 }}</div>
+        <div class="kpi-meta">completed orders</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Revenue</div>
+        <div class="kpi-value">${{ analytics.revenue || 0 }}</div>
+        <div class="kpi-meta">gross sales</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Active</div>
+        <div class="kpi-value">{{ analytics.activeOrders || 0 }}</div>
+        <div class="kpi-meta">pending / preparing / ready</div>
+      </div>
+    </section>
+
+    <!-- Content Grid -->
+    <section class="content-grid">
+
+      <!-- Left: Orders -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <h2>Orders</h2>
+            <span class="muted">
+              {{ currentFilterLabel }}
+              <span class="dot">•</span>
+              {{ filteredOrders.length }} showing
+            </span>
+          </div>
+
+          <div class="panel-actions">
+            <select class="select" (change)="changeFilter($any($event.target).value)">
+              <option value="active" [selected]="currentFilter === 'active'">Active Orders</option>
+              <option value="completed" [selected]="currentFilter === 'completed'">Completed Orders</option>
+              <option value="cancelled" [selected]="currentFilter === 'cancelled'">Cancelled Orders</option>
+              <option value="all" [selected]="currentFilter === 'all'">All Orders</option>
+            </select>
+
+            <button class="btn" type="button" (click)="archiveCompleted()" [disabled]="loading">
+              Archive Completed
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="state">
+          <div class="spinner"></div>
+          <div class="state-text">Loading orders…</div>
+        </div>
+
+        <!-- Empty -->
+        <div *ngIf="!loading && filteredOrders.length === 0" class="state empty">
+          <div class="state-title">No orders right now</div>
+          <div class="state-text">When new orders come in, they’ll appear here automatically.</div>
+        </div>
+
+        <!-- Orders list -->
+        <div *ngIf="!loading && filteredOrders.length > 0" class="orders-list">
+
+          <article *ngFor="let order of filteredOrders; trackBy: trackByOrderId" class="order">
+
+            <div class="order-top">
+              <div class="order-id">
+                <div class="order-id-main">{{ order.orderId }}</div>
+                <div class="order-id-sub">
+                  <span class="muted">{{ order.createdAt | date:'short' }}</span>
+                  <span class="dot">•</span>
+                  <span class="muted">{{ order.orderType }}</span>
+                </div>
+              </div>
+
+              <div class="badges">
+                <span class="badge" [ngClass]="statusClass(order.orderStatus)">
+                  {{ order.orderStatus }}
+                </span>
+
+                <span *ngIf="order.paymentStatus === 'paid'" class="badge paid">Paid</span>
+                <span *ngIf="order.paymentStatus === 'refunded'" class="badge refunded">Refunded</span>
+                <span *ngIf="order.paymentStatus === 'pending'" class="badge pending">Pending</span>
+              </div>
+            </div>
+
+            <div class="order-mid">
+              <div class="meta">
+                <div class="meta-row">
+                  <span class="meta-label">Customer</span>
+                  <span class="meta-value">{{ order.customerName }}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">Phone</span>
+                  <span class="meta-value">{{ order.phone }}</span>
+                </div>
+              </div>
+
+              <div class="total">
+                <div class="total-label">Total</div>
+                <div class="total-value">${{ order.total }}</div>
+              </div>
+            </div>
+
+            <div class="items">
+              <div *ngFor="let item of order.items" class="item">
+                <div class="item-main">
+                  <span class="item-name">{{ item.name }}</span>
+                  <span class="item-qty">x{{ item.quantity }}</span>
+                </div>
+
+                <div *ngIf="item.addOns?.length" class="addons">
+                  <span *ngFor="let addon of item.addOns" class="addon">+ {{ addon.name }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-bottom">
+              <div class="status-control">
+                <label>Update status</label>
+                <select class="select"
+                        [(ngModel)]="order.orderStatus"
+                        (ngModelChange)="updateStatus(order, $event)">
+                  <option value="pending">Pending</option>
+                  <option value="preparing">Preparing</option>
+                  <option value="ready">Ready</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <div class="note muted">
+                Live updates enabled (socket)
+              </div>
+            </div>
+
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Right: Analytics -->
+      <aside class="panel sticky">
+        <div class="panel-header">
+          <div class="panel-title">
+            <h2>Analytics</h2>
+            <span class="muted">Revenue chart</span>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="revenueChart"></canvas>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <div class="mini-label">Avg Ticket</div>
+            <div class="mini-value">${{ analytics.avgTicket || 0 }}</div>
+          </div>
+
+          <div class="mini">
+            <div class="mini-label">Refunds</div>
+            <div class="mini-value">{{ analytics.refunds || 0 }}</div>
+          </div>
+
+          <div class="mini">
+            <div class="mini-label">Pending</div>
+            <div class="mini-value">{{ analytics.pendingOrders || 0 }}</div>
+          </div>
+
+          <div class="mini">
+            <div class="mini-label">Preparing</div>
+            <div class="mini-value">{{ analytics.preparingOrders || 0 }}</div>
+          </div>
+        </div>
+
+        <div class="footer-tip">
+          Next reset: <strong>{{ nextResetLabel }}</strong>
+        </div>
+      </aside>
+
+    </section>
+
+  </main>
+

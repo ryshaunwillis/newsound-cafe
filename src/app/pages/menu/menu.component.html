@@ -1,0 +1,72 @@
+<div class="menu-page">
+
+    <div class="menu-overlay">
+        <div *ngIf="loading">
+            Loading menu...
+        </div>
+
+        <div class="category-tabs">
+
+            <button [class.active]="selectedCategory === 'All'" (click)="selectedCategory = 'All'">
+                All
+            </button>
+
+            <button *ngFor="let category of getCategories()" [class.active]="selectedCategory === category"
+                (click)="selectedCategory = category">
+                {{ category }}
+            </button>
+
+        </div>
+
+        <div *ngIf="!loading" class="menu-grid">
+
+            <div *ngFor="let item of getFilteredItems()" class="menu-card">
+
+                <img *ngIf="item.image" [src]="item.image" [alt]="item.name" class="menu-image" />
+
+                <h3>{{ item.name }}</h3>
+
+                <!-- SIZE -->
+                <div *ngIf="item.sizes?.length">
+                    <select [(ngModel)]="item.selectedSize">
+                        <option [ngValue]="null">Size</option>
+                        <option *ngFor="let size of item.sizes" [ngValue]="size">
+                            {{ size.label }} - ${{ size.price }}
+                        </option>
+                    </select>
+                </div>
+
+                <!-- ADD ONS -->
+                <div *ngIf="item.addOns?.length" class="addons">
+                    <div *ngFor="let addon of item.addOns">
+                        <input type="checkbox" (change)="toggleAddOn(item, addon)" />
+                        {{ addon.name }}
+                    </div>
+                </div>
+
+                <div class="price-preview" *ngIf="item.selectedSize">
+                    ${{ calculatePreviewPrice(item) }}
+                </div>
+                <button (click)="addToCart(item)" [class.added]="item.justAdded">
+                    {{ item.justAdded ? '✓ Added' : 'Add' }}
+                </button>
+
+            </div>
+
+            <div class="floating-cart" *ngIf="cartService.getItems().length > 0">
+
+                <div>
+                    {{ cartService.getItems().length }} items
+                </div>
+
+                <div>
+                    ${{ cartService.getTotal() }}
+                </div>
+
+                <button routerLink="/order">
+                    View Cart
+                </button>
+
+            </div>
+        </div>
+    </div>

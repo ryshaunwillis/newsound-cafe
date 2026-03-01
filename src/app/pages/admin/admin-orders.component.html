@@ -1,0 +1,120 @@
+<div class="orders-page">
+  <header class="top">
+    <div>
+      <h1>Orders</h1>
+      <div class="muted">Search, refund, cancel, and track everything</div>
+    </div>
+
+    <div class="right">
+      <div class="pills">
+        <button (click)="setFilter('active')" [class.active]="filter==='active'">Active</button>
+        <button (click)="setFilter('completed')" [class.active]="filter==='completed'">Completed</button>
+        <button (click)="setFilter('cancelled')" [class.active]="filter==='cancelled'">Cancelled</button>
+        <button (click)="setFilter('all')" [class.active]="filter==='all'">All</button>
+      </div>
+
+      <div class="search">
+        <input type="search" placeholder="Search orderId, customer, phone..." [(ngModel)]="search" (input)="onSearchChange()" />
+        <button class="btn" (click)="fetchOrders()">Refresh</button>
+        <button class="btn btn-accent" (click)="exportCsv()">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pager">
+    <div class="muted">Showing page {{ page }} / {{ totalPages }} • {{ total }} total</div>
+    <div class="pager-actions">
+      <button class="btn" (click)="prevPage()" [disabled]="page<=1">Prev</button>
+      <button class="btn" (click)="nextPage()" [disabled]="page>=totalPages">Next</button>
+    </div>
+  </div>
+
+  <section class="table-wrap">
+    <div *ngIf="loading" class="state"><div class="spinner"></div></div>
+
+    <div *ngIf="!loading && orders.length === 0" class="empty">
+      No orders found.
+    </div>
+
+    <table *ngIf="!loading && orders.length > 0" class="orders-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Time</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td class="mono">{{ order.orderId }}</td>
+          <td>{{ order.createdAt | date:'short' }}</td>
+          <td>{{ order.customerName || '—' }}</td>
+          <td>{{ order.phone || '—' }}</td>
+          <td class="center">{{ countItems(order) }}</td>
+          <td class="mono">${{ order.total }}</td>
+
+          <td><span class="chip" [ngClass]="order.orderStatus">{{ order.orderStatus }}</span></td>
+          <td><span class="pay" [ngClass]="order.paymentStatus">{{ order.paymentStatus }}</span></td>
+
+          <td class="actions">
+            <button class="btn-minor" (click)="open(order)">View</button>
+            <button class="btn-minor" *ngIf="order.paymentStatus==='paid'" (click)="refundOrder(order)">Refund</button>
+            <button class="btn-minor btn-danger"
+              *ngIf="order.orderStatus!=='cancelled' && order.orderStatus!=='completed'"
+              (click)="cancelOrder(order)">
+              Cancel
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Drawer -->
+  <div class="overlay" *ngIf="selectedOrder" (click)="close()">
+    <aside class="drawer" (click)="$event.stopPropagation()">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-title">{{ selectedOrder.orderId }}</div>
+          <div class="muted">{{ selectedOrder.createdAt | date:'short' }} • {{ selectedOrder.orderType }}</div>
+        </div>
+        <button class="icon-btn" (click)="close()">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="meta">
+          <div><strong>Customer:</strong> {{ selectedOrder.customerName || '—' }}</div>
+          <div><strong>Phone:</strong> {{ selectedOrder.phone || '—' }}</div>
+          <div><strong>Total:</strong> ${{ selectedOrder.total }}</div>
+          <div><strong>Status:</strong> {{ selectedOrder.orderStatus }}</div>
+          <div><strong>Payment:</strong> {{ selectedOrder.paymentStatus }}</div>
+        </div>
+
+        <div class="items">
+          <div class="item" *ngFor="let it of selectedOrder.items">
+            <div class="item-top">
+              <span class="name">{{ it.name }}</span>
+              <span class="qty">x{{ it.quantity }}</span>
+            </div>
+            <div *ngIf="it.addOns?.length" class="addons">
+              <span class="addon" *ngFor="let a of it.addOns">+ {{ a.name }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-actions">
+        <button class="btn" (click)="cancelOrder(selectedOrder)">Cancel</button>
+        <button class="btn" *ngIf="selectedOrder.paymentStatus==='paid'" (click)="refundOrder(selectedOrder)">Refund</button>
+        <button class="btn btn-accent" (click)="close()">Close</button>
+      </div>
+    </aside>
+  </div>
+</div>

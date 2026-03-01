@@ -1,0 +1,96 @@
+<div class="settings">
+  <header class="top">
+    <div>
+      <h1>Settings</h1>
+      <div class="muted">Store hours, tax rate, notifications, kitchen behavior</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" (click)="load()" [disabled]="loading">Refresh</button>
+      <button class="btn btn-accent" (click)="save()" [disabled]="saving || loading || !settings">
+        {{ saving ? 'Saving...' : 'Save Settings' }}
+      </button>
+    </div>
+  </header>
+
+  <div *ngIf="loading" class="state"><div class="spinner"></div></div>
+
+  <div *ngIf="!loading && settings" class="grid">
+
+    <section class="card">
+      <h2>Business</h2>
+
+      <div class="row">
+        <label>Tax Rate (%)</label>
+        <input type="number" step="0.01" [(ngModel)]="settings.taxRate" />
+      </div>
+
+      <div class="row">
+        <label>Auto-archive completed orders (days)</label>
+        <input type="number" [(ngModel)]="settings.autoArchiveDays" />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Notifications</h2>
+
+      <label class="check">
+        <input type="checkbox" [(ngModel)]="settings.notifications.smsEnabled" />
+        SMS enabled (Twilio)
+      </label>
+
+      <label class="check">
+        <input type="checkbox" [(ngModel)]="settings.notifications.emailEnabled" />
+        Email enabled (Nodemailer)
+      </label>
+
+      <div class="muted small">
+        These toggles control whether the system should send notifications (where implemented).
+      </div>
+    </section>
+
+    <section class="card wide">
+      <h2>Store Hours</h2>
+
+      <div class="hours">
+        <div class="day" *ngFor="let d of dayKeys">
+          <div class="day-label">{{ dayLabel[d] }}</div>
+
+          <label class="check">
+            <input type="checkbox" [(ngModel)]="settings.storeHours[d].closed" />
+            Closed
+          </label>
+
+          <div class="time" [class.disabled]="settings.storeHours[d].closed">
+            <div class="time-field">
+              <span class="muted small">Open</span>
+              <input type="time" [(ngModel)]="settings.storeHours[d].open" [disabled]="settings.storeHours[d].closed" />
+            </div>
+            <div class="time-field">
+              <span class="muted small">Close</span>
+              <input type="time" [(ngModel)]="settings.storeHours[d].close" [disabled]="settings.storeHours[d].closed" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <h2>Kitchen Display</h2>
+
+      <div class="row">
+        <label>Overdue threshold (minutes)</label>
+        <input type="number" [(ngModel)]="settings.kitchen.overdueMinutes" />
+      </div>
+
+      <label class="check">
+        <input type="checkbox" [(ngModel)]="settings.kitchen.soundEnabled" />
+        Sound notifications enabled
+      </label>
+
+      <div class="muted small">
+        Kitchen uses these settings to highlight late orders and play sound.
+      </div>
+    </section>
+  </div>
+</div>

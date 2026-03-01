@@ -1,0 +1,279 @@
+<div class="kds">
+
+  <!-- Top bar -->
+  <header class="kds-topbar">
+    <div class="kds-title">
+      <div class="kds-badge">KDS</div>
+      <div>
+        <h1>Kitchen Display</h1>
+        <div class="kds-sub">
+          <span class="muted">Live orders</span>
+          <span class="dot">•</span>
+          <span class="muted">Updates in real-time</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kds-actions">
+      <div class="pill-group">
+        <button class="pill" type="button" [class.active]="view === 'all'" (click)="setView('all')">All</button>
+        <button class="pill" type="button" [class.active]="view === 'pending'" (click)="setView('pending')">Pending</button>
+        <button class="pill" type="button" [class.active]="view === 'preparing'" (click)="setView('preparing')">Preparing</button>
+        <button class="pill" type="button" [class.active]="view === 'ready'" (click)="setView('ready')">Ready</button>
+      </div>
+
+      <button class="btn btn-ghost" type="button" (click)="refresh()" [disabled]="loading">
+        ↻ Refresh
+      </button>
+    </div>
+  </header>
+
+  <!-- Stats strip -->
+  <section class="kds-stats">
+    <div class="stat">
+      <div class="stat-label">Pending</div>
+      <div class="stat-value">{{ pendingOrders.length }}</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">Preparing</div>
+      <div class="stat-value">{{ preparingOrders.length }}</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">Ready</div>
+      <div class="stat-value">{{ readyOrders.length }}</div>
+    </div>
+
+    <div class="stat stat-accent">
+      <div class="stat-label">Total Active</div>
+      <div class="stat-value">{{ visibleOrders.length }}</div>
+    </div>
+  </section>
+
+  <!-- Loading / empty -->
+  <div *ngIf="loading" class="state">
+    <div class="spinner"></div>
+    <div class="state-text">Loading kitchen orders…</div>
+  </div>
+
+  <div *ngIf="!loading && visibleOrders.length === 0" class="state empty">
+    <div class="state-title">No active orders</div>
+    <div class="state-text">New paid orders will pop in here automatically.</div>
+  </div>
+
+  <!-- Kanban columns -->
+  <section *ngIf="!loading && visibleOrders.length > 0" class="kds-board">
+    <!-- Pending -->
+    <div class="col" *ngIf="view === 'all' || view === 'pending'">
+      <div class="col-head">
+        <div class="col-title">
+          <span class="col-dot pending"></span>
+          Pending
+        </div>
+        <div class="col-count">{{ pendingOrders.length }}</div>
+      </div>
+
+      <div class="col-body">
+        <article
+          *ngFor="let order of pendingOrders; trackBy: trackByOrderId"
+          class="card"
+          [class.is-new]="order.isNew"
+          (click)="open(order)"
+        >
+          <div class="card-top">
+            <div class="id">
+              <div class="id-main">{{ order.orderId }}</div>
+              <div class="id-sub">
+                <span class="chip chip-type">{{ order.orderType }}</span>
+                <span class="dot">•</span>
+                <span class="muted">{{ order.createdAt | date:'shortTime' }}</span>
+              </div>
+            </div>
+
+            <div class="right">
+              <span class="chip age" [class.warn]="getOrderAge(order) >= 10" [class.danger]="getOrderAge(order) >= 20">
+                {{ getOrderAge(order) }}m
+              </span>
+            </div>
+          </div>
+
+          <div class="items">
+            <div *ngFor="let item of order.items; let i = index" class="item" [class.fade]="i >= 3">
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-qty">x{{ item.quantity }}</span>
+            </div>
+            <div *ngIf="order.items?.length > 3" class="more muted">
+              + {{ order.items.length - 3 }} more items
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <span class="chip status pending">Pending</span>
+            <span class="muted">{{ countItems(order) }} items</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Preparing -->
+    <div class="col" *ngIf="view === 'all' || view === 'preparing'">
+      <div class="col-head">
+        <div class="col-title">
+          <span class="col-dot preparing"></span>
+          Preparing
+        </div>
+        <div class="col-count">{{ preparingOrders.length }}</div>
+      </div>
+
+      <div class="col-body">
+        <article
+          *ngFor="let order of preparingOrders; trackBy: trackByOrderId"
+          class="card"
+          (click)="open(order)"
+        >
+          <div class="card-top">
+            <div class="id">
+              <div class="id-main">{{ order.orderId }}</div>
+              <div class="id-sub">
+                <span class="chip chip-type">{{ order.orderType }}</span>
+                <span class="dot">•</span>
+                <span class="muted">{{ order.createdAt | date:'shortTime' }}</span>
+              </div>
+            </div>
+
+            <div class="right">
+              <span class="chip age" [class.warn]="getOrderAge(order) >= 10" [class.danger]="getOrderAge(order) >= 20">
+                {{ getOrderAge(order) }}m
+              </span>
+            </div>
+          </div>
+
+          <div class="items">
+            <div *ngFor="let item of order.items; let i = index" class="item" [class.fade]="i >= 3">
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-qty">x{{ item.quantity }}</span>
+            </div>
+            <div *ngIf="order.items?.length > 3" class="more muted">
+              + {{ order.items.length - 3 }} more items
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <span class="chip status preparing">Preparing</span>
+            <span class="muted">{{ countItems(order) }} items</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Ready -->
+    <div class="col" *ngIf="view === 'all' || view === 'ready'">
+      <div class="col-head">
+        <div class="col-title">
+          <span class="col-dot ready"></span>
+          Ready
+        </div>
+        <div class="col-count">{{ readyOrders.length }}</div>
+      </div>
+
+      <div class="col-body">
+        <article
+          *ngFor="let order of readyOrders; trackBy: trackByOrderId"
+          class="card"
+          (click)="open(order)"
+        >
+          <div class="card-top">
+            <div class="id">
+              <div class="id-main">{{ order.orderId }}</div>
+              <div class="id-sub">
+                <span class="chip chip-type">{{ order.orderType }}</span>
+                <span class="dot">•</span>
+                <span class="muted">{{ order.createdAt | date:'shortTime' }}</span>
+              </div>
+            </div>
+
+            <div class="right">
+              <span class="chip age" [class.warn]="getOrderAge(order) >= 10" [class.danger]="getOrderAge(order) >= 20">
+                {{ getOrderAge(order) }}m
+              </span>
+            </div>
+          </div>
+
+          <div class="items">
+            <div *ngFor="let item of order.items; let i = index" class="item" [class.fade]="i >= 3">
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-qty">x{{ item.quantity }}</span>
+            </div>
+            <div *ngIf="order.items?.length > 3" class="more muted">
+              + {{ order.items.length - 3 }} more items
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <span class="chip status ready">Ready</span>
+            <span class="muted">{{ countItems(order) }} items</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-over details -->
+  <div *ngIf="selectedOrder" class="overlay" (click)="close()">
+    <aside class="drawer" (click)="$event.stopPropagation()">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-title">{{ selectedOrder.orderId }}</div>
+          <div class="drawer-sub">
+            <span class="chip chip-type">{{ selectedOrder.orderType }}</span>
+            <span class="dot">•</span>
+            <span class="muted">{{ selectedOrder.createdAt | date:'short' }}</span>
+          </div>
+        </div>
+
+        <button class="icon-btn" type="button" (click)="close()">✕</button>
+      </div>
+
+      <div class="drawer-meta">
+        <div class="meta-row">
+          <span class="meta-label">Customer</span>
+          <span class="meta-value">{{ selectedOrder.customerName || '—' }}</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Phone</span>
+          <span class="meta-value">{{ selectedOrder.phone || '—' }}</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Age</span>
+          <span class="meta-value">{{ getOrderAge(selectedOrder) }} minutes</span>
+        </div>
+      </div>
+
+      <div class="drawer-items">
+        <div class="section-title">Items</div>
+
+        <div *ngFor="let item of selectedOrder.items" class="drawer-item">
+          <div class="drawer-item-top">
+            <span class="drawer-item-name">{{ item.name }}</span>
+            <span class="drawer-item-qty">x{{ item.quantity }}</span>
+          </div>
+
+          <div *ngIf="item.addOns?.length" class="drawer-addons">
+            <span *ngFor="let addon of item.addOns" class="drawer-addon">+ {{ addon.name }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-actions">
+        <button class="btn" type="button" (click)="setStatus(selectedOrder, 'preparing')">Start Preparing</button>
+        <button class="btn" type="button" (click)="setStatus(selectedOrder, 'ready')">Mark Ready</button>
+        <button class="btn btn-accent" type="button" (click)="setStatus(selectedOrder, 'completed')">Complete</button>
+
+        <button class="btn btn-danger" type="button" (click)="setStatus(selectedOrder, 'cancelled')">
+          Cancel Order
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>

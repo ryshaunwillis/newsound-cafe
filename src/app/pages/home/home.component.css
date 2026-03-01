@@ -1,0 +1,177 @@
+.slideshow-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* Dark overlay for readability */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+}
+
+/* Hero content centered */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero-content button {
+  background: #c8a97e;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+}
+/* Glass style box for hero text */
+.hero-box {
+  background: rgba(255, 255, 255, 0.15);
+color: white;
+  backdrop-filter: blur(1px);      /* soft glass effect */
+  -webkit-backdrop-filter: blur(6px);
+  padding: 40px 60px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  max-width: 700px;
+}
+
+/* Optional: make text spacing better inside box */
+.hero-box h1 {
+  margin-bottom: 16px;
+}
+
+.hero-box p {
+  margin-bottom: 24px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.hero-box button {
+  background: #c8a97e;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.hero-box button:hover {
+  background: #b99768;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   VISIT SECTION
+========================= */
+
+.visit-section {
+  background: #c8a97e; /* gold tone */
+  padding: 80px 40px;
+}
+
+.visit-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.visit-info h2 {
+  font-size: 36px;
+  color: #2e5d34; /* deep green */
+  margin-bottom: 20px;
+}
+
+.visit-info a {
+  display: block;
+  margin-bottom: 12px;
+  color: #1e1e1e;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.visit-info a:hover {
+  text-decoration: underline;
+}
+
+.visit-info p {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+.club-link {
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+.social {
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+/* =========================
+   MAP
+========================= */
+
+.visit-map iframe {
+  width: 100%;
+  height: 300px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .visit-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+
+
+
+
+
+
+

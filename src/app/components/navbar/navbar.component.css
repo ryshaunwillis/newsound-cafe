@@ -1,0 +1,173 @@
+:root {
+  --nav-bg: rgba(255,255,255,0.95);
+}
+
+/* =========================
+   PREMIUM CAFE NAVBAR
+========================= */
+
+.navbar {
+  position: fixed;       /* stays on every page */
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 70px;
+  width: 85%;
+  padding: 0px 140px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 200px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  z-index: 1000;
+  border-radius: 4px;
+  transition: all 0.35s cubic-bezier(.4,0,.2,1);
+
+}
+
+.page-content {
+  padding-top: 100px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-65%, -24%);
+  z-index: 2000;
+}
+
+.logo-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;     /* 🔥 important for layering */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CD layer fills entire circle */
+.cd-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Brand logo on top */
+.brand-layer {
+  position: relative;
+  width: 100%;          /* adjust for fit */
+  height: auto;
+  inset: 0;
+  z-index: 2;
+}
+/* .cd-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+} */
+
+/* =========================
+   LINKS
+========================= */
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #111;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 6px;
+  transition: 0.2s ease;
+}
+
+/* Thin Cork & Bean underline */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background: #111;
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* =========================
+   ADMIN CUP (MORE SUBTLE)
+========================= */
+
+.admin-cup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 20px;
+  opacity: 0.3;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-cup:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .logo-wrapper img {
+    height: 50px;
+  }
+  .navbar.scrolled {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: 0.2s ease;
+}
+}

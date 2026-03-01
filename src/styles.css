@@ -1,1 +1,46 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f8f6f2;
+  color: #222;
+}
+
+button {
+  transition: 0.2s ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+}body {
+  font-family: 'Montserrat', sans-serif;
+  background: #fff;
+  color: #111;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+.app-background {
+  min-height: 100vh;
+  /* background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93'); */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+}
+
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+

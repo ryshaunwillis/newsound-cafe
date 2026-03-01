@@ -1,0 +1,155 @@
+/* =========================
+   BACKGROUND
+========================= */
+
+.menu-page {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding-top: 200px; /* clears floating navbar */
+  padding-bottom: 100px;
+}
+
+.menu-overlay {
+  background: rgba(0,0,0,0.65);
+  min-height: 100vh;
+  padding: 40px 60px;
+}
+
+/* =========================
+   CATEGORY TABS
+========================= */
+
+.category-tabs {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.category-tabs button {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.category-tabs button:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.category-tabs button.active {
+  background: #c8a97e;
+  border-color: #c8a97e;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+/* =========================
+   MENU CARDS (GLASS STYLE)
+========================= */
+
+.menu-card {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(6px);
+  border-radius: 14px;
+  padding: 14px;
+  color: #111;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+
+.menu-image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.menu-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.menu-card select {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+/* =========================
+   PRICE + BUTTON
+========================= */
+
+.price-preview {
+  font-weight: bold;
+  margin: 8px 0;
+  color: #c8a97e;
+}
+
+.menu-card button {
+  width: 100%;
+  padding: 10px;
+  background: #c8a97e;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.menu-card button:hover {
+  background: #b8976d;
+}
+
+.menu-card button.added {
+  background: #4caf50;
+}
+
+/* =========================
+   FLOATING CART
+========================= */
+
+.floating-cart {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(0,0,0,0.9);
+  color: white;
+  padding: 16px 22px;
+  border-radius: 16px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.floating-cart button {
+  background: #c8a97e;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
